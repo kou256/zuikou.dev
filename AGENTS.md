@@ -9,7 +9,8 @@
 - `docs/.vitepress/theme/custom.css` はローカルテーマのスタイル上書きを管理します。
 
 ## ビルド・テスト・開発コマンド
-- `pnpm install` で依存関係をインストール（pnpm 9.12.2 想定）。
+- Node.js と pnpm のバージョンは `mise.toml` で固定しています。`mise install` で導入します。
+- `pnpm install` で依存関係をインストールします。pnpm の設定（`overrides` や `allowBuilds`）は `pnpm-workspace.yaml` で管理します。
 - `pnpm docs:dev` でローカルの VitePress 開発サーバーを起動します。
 - `pnpm docs:build` で `docs/.vitepress/dist` に静的サイトをビルドします。
 - `pnpm docs:preview` でビルド成果物をプレビューします。
