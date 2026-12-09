@@ -11,9 +11,15 @@
     - `.vitepress/config.ts`: ページ構成などを設定するファイル
 
 ## 開発
-- Node.jsおよびpnpmがインストールされていることを前提とする
-    - インストールされていない場合は[asdf](https://asdf-vm.com/guide/getting-started.html)や[Volta](https://docs.volta.sh/guide/getting-started)などを使用してインストールすることを推奨する
-- Node.js 22.17.1とpnpm 9.12.2を使用して開発している
+- Node.jsおよびpnpmのバージョンは[mise](https://mise.jdx.dev/)で管理しており、`mise.toml`で固定している
+    - Node.js 26.15.0
+    - pnpm 12.28.0
+- miseのインストールとシェルへの組み込みは[公式ドキュメント](https://mise.jdx.dev/getting-started.html)を参照する
+- Node.jsおよびpnpmのインストール
+    ```shell
+    mise trust
+    mise install
+    ```
 - パッケージのインストール
     ```shell
     pnpm install
