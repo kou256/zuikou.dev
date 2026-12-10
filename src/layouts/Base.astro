@@ -1,0 +1,109 @@
+---
+import SocialLinks from '../components/SocialLinks.astro'
+import '../styles/global.css'
+
+type Props = {
+  title?: string
+  description?: string
+}
+
+const siteTitle = 'zuikou.dev'
+const { title, description = 'kou256のポートフォリオサイト' } = Astro.props
+const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle
+
+const nav = [
+  { text: 'Home', href: '/' },
+  { text: 'About me', href: '/#skills' },
+  { text: 'Projects', href: '/#projects' },
+]
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.17.0/devicon.min.css"
+      integrity="sha384-6iv3tXABd3c9DYulXujJl8n22ahn/12f45MomxoPv6jBX4LBE4gNJjfkx5mAKIqR"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="/" class="site-header__title">{siteTitle}</a>
+        <nav class="site-header__nav" aria-label="メインメニュー">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={item.href}>{item.text}</a></li>
+            ))}
+          </ul>
+          <SocialLinks />
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--zdk-bg);
+    border-bottom: 1px solid var(--zdk-divider);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: var(--zdk-section-max-width);
+    margin: 0 auto;
+    padding: 0 var(--zdk-section-padding-inline);
+    min-height: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .site-header__title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--zdk-text-1);
+    text-decoration: none;
+  }
+
+  .site-header__nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-header__nav ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-header__nav ul a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--zdk-text-1);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .site-header__nav ul a:hover {
+    color: var(--zdk-brand-1);
+  }
+</style>

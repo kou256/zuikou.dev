@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="ページが見つかりません">
+  <section class="not-found zdk-section">
+    <p class="not-found__code">404</p>
+    <h1 class="not-found__title">ページが見つかりません</h1>
+    <a class="not-found__link" href="/">トップページへ戻る</a>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    text-align: center;
+  }
+
+  .not-found__code {
+    margin: 0;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--zdk-brand-1);
+  }
+
+  .not-found__title {
+    margin: 0 0 2rem;
+    font-size: 1.25rem;
+    color: var(--zdk-text-2);
+  }
+
+  .not-found__link {
+    color: var(--zdk-brand-1);
+  }
+</style>

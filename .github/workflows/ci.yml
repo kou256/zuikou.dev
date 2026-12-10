@@ -26,5 +26,6 @@ jobs:
       - uses: jdx/mise-action@v4
       # esbuild のビルドスクリプトは pnpm-workspace.yaml の allowBuilds で承認済み。
       - run: pnpm install --frozen-lockfile
-      # 実在する検証は docs:build のみ。lint / 型チェック / test の script は無い。
-      - run: pnpm docs:build
+      # .astro と TypeScript の型チェック。lint / test の script はまだ無い。
+      - run: pnpm check
+      - run: pnpm build

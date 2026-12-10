@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro'
+import Projects from '../components/Projects.astro'
+import Skills from '../components/Skills.astro'
+---
+
+<Base>
+  <section class="hero">
+    <h1 class="hero__name">zuikou.dev</h1>
+  </section>
+  <Skills />
+  <Projects />
+</Base>
+
+<style>
+  .hero {
+    max-width: var(--zdk-section-max-width);
+    margin: 0 auto;
+    padding: 6rem var(--zdk-section-padding-inline) 2rem;
+  }
+
+  .hero__name {
+    margin: 0;
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    color: var(--zdk-brand-1);
+  }
+</style>
