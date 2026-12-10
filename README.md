@@ -1,14 +1,18 @@
 # zuikou.dev
 - ポートフォリオサイト用のプロジェクト
-- Vitepressを使用して作成している
+- [Astro](https://astro.build/)を使用して作成している
 - ホスティングにはCloudflare Workers（Static Assets）を使用している
 
 ## ディレクトリ構成
-- `docs/`: ページとして公開するMarkdownファイルやページ構成を管理しているディレクトリ
-    - `index.md`: アクセス時に最初に表示されるページ
-    - `about-me.md`: これまでの使用言語などを記載しているページ
-    - `projects.md`: これまでに作成したプロジェクトなどについて説明しているページ
-    - `.vitepress/config.ts`: ページ構成などを設定するファイル
+- `src/pages/`: ページ。ファイルの場所がそのままURLになる
+    - `index.astro`: トップページ（スキルとプロジェクト）
+    - `404.astro`: 存在しないURLで表示するページ
+- `src/layouts/Base.astro`: 全ページ共通のhead、ヘッダー、ナビゲーション
+- `src/components/`: ページで使う部品
+- `src/data/`: スキル（`skills.ts`）とプロジェクト（`projects.ts`）の一覧
+- `src/styles/global.css`: サイト全体の色やカードなどの共通スタイル
+- `public/`: そのまま配信するファイル（`_headers` など）
+- `astro.config.mjs`: Astroの設定ファイル
 - `wrangler.jsonc`: Cloudflare Workers の設定ファイル
 
 ## 開発
@@ -27,16 +31,20 @@
     ```
 - 開発サーバーの起動
     ```shell
-    pnpm docs:dev
+    pnpm dev
     ```
-- 静的ページのビルド
+- 型チェック
     ```shell
-    pnpm docs:build
+    pnpm check
+    ```
+- 静的ページのビルド（`dist/` に出力される）
+    ```shell
+    pnpm build
     ```
 - Workers のローカル環境でビルド成果物を確認する
     ```shell
-    pnpm docs:build
-    pnpm docs:preview:worker
+    pnpm build
+    pnpm preview:worker
     ```
 
 ## デプロイ
