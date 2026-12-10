@@ -5,9 +5,9 @@
   // Renovate では更新されないため、定期的に見直す。
   "compatibility_date": "2026-12-10",
   "assets": {
-    // VitePress のビルド成果物をそのまま配信する。Worker スクリプトは持たない。
-    "directory": "./docs/.vitepress/dist",
-    // Pages と違い 404 の扱いは自動判定されないため、VitePress が出力する 404.html を明示的に使う。
+    // Astro のビルド成果物をそのまま配信する。Worker スクリプトは持たない。
+    "directory": "./dist",
+    // Pages と違い 404 の扱いは自動判定されないため、Astro が出力する 404.html（src/pages/404.astro）を明示的に使う。
     "not_found_handling": "404-page"
   },
   // Workers Builds の非本番ブランチビルド（wrangler versions upload）で PR ごとの Preview URL を発行する。

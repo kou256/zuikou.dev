@@ -1,6 +1,5 @@
-/docs/.vitepress/cache/
-/docs/.vitepress/dist/
-/docs/.vitepress/.temp/
+/dist/
+/.astro/
 /node_modules/
 
 .DS_Store

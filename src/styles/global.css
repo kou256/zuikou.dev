@@ -1,19 +1,66 @@
+/*
+ * VitePress のデフォルトテーマから外したため、使っていた色の変数をここで定義する。
+ * 値は VitePress 1.6 のデフォルトテーマに合わせている。
+ */
+:root {
+  --zdk-brand-1: #3451b2;
+  --zdk-brand-2: #3a5ccc;
+  --zdk-bg: #ffffff;
+  --zdk-bg-soft: #f6f6f7;
+  --zdk-bg-soft-up: #ebebef;
+  --zdk-text-1: rgba(60, 60, 67);
+  --zdk-text-2: rgba(60, 60, 67, 0.78);
+  --zdk-divider: #e2e2e3;
+  --zdk-font-family: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zdk-brand-1: #a8b1ff;
+    --zdk-brand-2: #5c73e7;
+    --zdk-bg: #1b1b1f;
+    --zdk-bg-soft: #202127;
+    --zdk-bg-soft-up: #2f2f35;
+    --zdk-text-1: rgba(255, 255, 245, 0.86);
+    --zdk-text-2: rgba(235, 235, 245, 0.6);
+    --zdk-divider: #2e2e32;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--zdk-bg);
+  color: var(--zdk-text-1);
+  font-family: var(--zdk-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
 :root {
   --zdk-section-max-width: 72rem;
   --zdk-section-padding-inline: 1.5rem;
   --zdk-section-padding-block: 4rem;
   --zdk-section-header-gap: 3rem;
   --zdk-section-title-size: 2.5rem;
-  --zdk-title-gradient: linear-gradient(120deg, var(--vp-c-brand-1), var(--vp-c-brand-2));
+  --zdk-title-gradient: linear-gradient(120deg, var(--zdk-brand-1), var(--zdk-brand-2));
 
   --zdk-grid-gap: 1.5rem;
   --zdk-grid-min: 18.75rem;
 
   --zdk-card-radius: 12px;
   --zdk-card-padding: 1.5rem;
-  --zdk-card-border: 1px solid var(--vp-c-bg-soft);
-  --zdk-card-bg: var(--vp-c-bg-soft);
-  --zdk-card-bg-hover: var(--vp-c-bg-soft-up);
+  --zdk-card-border: 1px solid var(--zdk-bg-soft);
+  --zdk-card-bg: var(--zdk-bg-soft);
+  --zdk-card-bg-hover: var(--zdk-bg-soft-up);
   --zdk-card-shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.05);
 
   --zdk-tag-radius: 999px;
@@ -49,7 +96,7 @@
 
 .zdk-section__subtitle {
   margin: 0;
-  color: var(--vp-c-text-2);
+  color: var(--zdk-text-2);
   font-size: 1.1rem;
 }
 
