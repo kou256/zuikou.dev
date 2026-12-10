@@ -11,6 +11,10 @@
   --zdk-text-1: rgba(60, 60, 67);
   --zdk-text-2: rgba(60, 60, 67, 0.78);
   --zdk-divider: #e2e2e3;
+  --zdk-tag-bg: #e0e0e0;
+  --zdk-tag-color: #333333;
+  --zdk-tag-primary-bg: #dbeafe;
+  --zdk-tag-primary-color: var(--zdk-brand-1);
   --zdk-font-family: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   color-scheme: light dark;
@@ -26,6 +30,10 @@
     --zdk-text-1: rgba(255, 255, 245, 0.86);
     --zdk-text-2: rgba(235, 235, 245, 0.6);
     --zdk-divider: #2e2e32;
+    --zdk-tag-bg: #32363f;
+    --zdk-tag-color: rgba(255, 255, 245, 0.86);
+    --zdk-tag-primary-bg: rgba(100, 108, 255, 0.16);
+    --zdk-tag-primary-color: var(--zdk-brand-1);
   }
 }
 
@@ -66,11 +74,11 @@ body {
   --zdk-tag-radius: 999px;
   --zdk-tag-padding-y: 0.25rem;
   --zdk-tag-padding-x: 0.75rem;
-  --zdk-tag-bg: #e0e0e0;
-  --zdk-tag-color: #333;
 }
 
 .zdk-section {
+  /* ナビのアンカーで飛んだとき、固定ヘッダーに見出しが隠れないようにする */
+  scroll-margin-top: 4rem;
   padding: var(--zdk-section-padding-block) var(--zdk-section-padding-inline);
   max-width: var(--zdk-section-max-width);
   margin: 0 auto;
