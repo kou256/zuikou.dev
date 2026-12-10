@@ -11,7 +11,14 @@
     "not_found_handling": "404-page"
   },
   // Workers Builds の非本番ブランチビルド（wrangler versions upload）で PR ごとの Preview URL を発行する。
-  "preview_urls": true
-  // カスタムドメイン（zuikou.dev）は workers.dev で検証した後に別 PR で routes を追加する。
-  // 検証前に追加すると、最初のデプロイで本番ドメインが Worker に切り替わってしまうため。
+  // workers_dev を無効にしても Preview URL は発行される。
+  "preview_urls": true,
+  // 本番は zuikou.dev で配信するため、同じ内容を workers.dev でも公開しない。
+  // routes があるときのデフォルトも false だが、ダッシュボードの設定と食い違わないように明示する。
+  "workers_dev": false,
+  "routes": [
+    // Pages プロジェクトから zuikou.dev のカスタムドメインを外してからデプロイする。
+    // Pages 向けの DNS レコードが残っていると、Worker にカスタムドメインを付けられないため。
+    { "pattern": "zuikou.dev", "custom_domain": true }
+  ]
 }
