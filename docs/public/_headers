@@ -1,0 +1,5 @@
+# Cloudflare Pages がデフォルトで付けていたセキュリティ系ヘッダーを、Workers 移行後も維持する。
+# access-control-allow-origin: * も Pages のデフォルトだったが、他オリジンから読まれる用途が無いため引き継がない。
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

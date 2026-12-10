@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Worker 名にドットは使えないため、サイト名のドットをハイフンにする。
+  "name": "zuikou-dev",
+  // Renovate では更新されないため、定期的に見直す。
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    // VitePress のビルド成果物をそのまま配信する。Worker スクリプトは持たない。
+    "directory": "./docs/.vitepress/dist",
+    // Pages と違い 404 の扱いは自動判定されないため、VitePress が出力する 404.html を明示的に使う。
+    "not_found_handling": "404-page"
+  },
+  // Workers Builds の非本番ブランチビルド（wrangler versions upload）で PR ごとの Preview URL を発行する。
+  "preview_urls": true
+  // カスタムドメイン（zuikou.dev）は workers.dev で検証した後に別 PR で routes を追加する。
+  // 検証前に追加すると、最初のデプロイで本番ドメインが Worker に切り替わってしまうため。
+}

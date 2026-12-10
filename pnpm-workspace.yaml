@@ -1,5 +1,6 @@
 allowBuilds:
   esbuild: true
+  workerd: true
 overrides:
   esbuild: ^0.26.0
   mdast-util-to-hast: ^13.2.1

@@ -10,10 +10,12 @@
 
 ## ビルド・テスト・開発コマンド
 - Node.js と pnpm のバージョンは `mise.toml` で固定しています。`mise install` で導入します。
+- Workers Builds は `mise.toml` を読まないため、Node.js のバージョンは `.node-version` にも書いています。更新するときは両方をそろえます。
 - `pnpm install` で依存関係をインストールします。pnpm の設定（`overrides` や `allowBuilds`）は `pnpm-workspace.yaml` で管理します。
 - `pnpm docs:dev` でローカルの VitePress 開発サーバーを起動します。
 - `pnpm docs:build` で `docs/.vitepress/dist` に静的サイトをビルドします。
 - `pnpm docs:preview` でビルド成果物をプレビューします。
+- `pnpm docs:preview:worker` でビルド成果物を Workers のローカル環境（`wrangler dev`）で配信します。本番に近い 404 やヘッダーの挙動を確認できます。
 
 ## コーディングスタイルと命名規則
 - Markdown フロントマターと Vue SFC は 2 スペースインデントを使います。
@@ -52,3 +54,6 @@
 
 ## 設定・デプロイ注意点
 - ナビゲーションやソーシャルリンク、メタデータ変更は `docs/.vitepress/config.mts` を更新します。
+- サイトは Cloudflare Workers（Static Assets）でホスティングしています。Worker の設定は `wrangler.jsonc` で管理します。
+- デプロイは Cloudflare の Workers Builds（Git 連携）で行います。`master` への push で本番デプロイ、その他のブランチでは Preview URL が発行されます。ビルド設定はリポジトリではなく Cloudflare ダッシュボードにあります。
+- `wrangler.jsonc` の `compatibility_date` は Renovate では更新されないため、定期的に見直します。
