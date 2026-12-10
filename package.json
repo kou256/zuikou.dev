@@ -2,7 +2,8 @@
   "name": "zuikou.dev",
   "packageManager": "pnpm@12.28.0",
   "devDependencies": {
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "wrangler": "^4.172.1"
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
