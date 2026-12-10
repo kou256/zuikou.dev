@@ -1,7 +1,7 @@
 # zuikou.dev
 - ポートフォリオサイト用のプロジェクト
 - Vitepressを使用して作成している
-- ホスティングにはFirebase Hostingを使用している
+- ホスティングにはCloudflare Workers（Static Assets）を使用している
 
 ## ディレクトリ構成
 - `docs/`: ページとして公開するMarkdownファイルやページ構成を管理しているディレクトリ
@@ -9,6 +9,7 @@
     - `about-me.md`: これまでの使用言語などを記載しているページ
     - `projects.md`: これまでに作成したプロジェクトなどについて説明しているページ
     - `.vitepress/config.ts`: ページ構成などを設定するファイル
+- `wrangler.jsonc`: Cloudflare Workers の設定ファイル
 
 ## 開発
 - Node.jsおよびpnpmのバージョンは[mise](https://mise.jdx.dev/)で管理しており、`mise.toml`で固定している
@@ -32,4 +33,15 @@
     ```shell
     pnpm docs:build
     ```
-    
+- Workers のローカル環境でビルド成果物を確認する
+    ```shell
+    pnpm docs:build
+    pnpm docs:preview:worker
+    ```
+
+## デプロイ
+- Cloudflare の Workers Builds でGitHubリポジトリと連携している
+    - `master` へのpushで本番にデプロイされる
+    - その他のブランチへのpushではPreview URLが発行される
+- ビルドコマンドなどの設定はCloudflareのダッシュボードで管理している
+- Workers Buildsは`mise.toml`を読まないため、Node.jsのバージョンを`.node-version`にも書いている
