@@ -53,7 +53,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Terraform', icon: 'terraform-plain' },
       { name: 'Linux', icon: 'linux-plain' },
       { name: 'Ubuntu', icon: 'ubuntu-plain' },
-      { name: 'Raspberry Pi', icon: 'raspberrypi-line' },
+      { name: 'Raspberry Pi', icon: 'raspberrypi-plain' },
     ]
   }
 ]

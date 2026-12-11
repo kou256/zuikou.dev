@@ -1,0 +1,13 @@
+---
+// 瑞光デザインシステムの仮の印：地平線から昇る半円（gold-400）と、その下の帯（akatsuki-500）。
+type Props = {
+  size?: number
+}
+
+const { size = 24 } = Astro.props
+---
+
+<svg class="logo" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M4 15a8 8 0 0 1 16 0z" fill="var(--gold-400)" />
+  <rect x="2" y="17" width="20" height="3" rx="1.5" fill="var(--akatsuki-500)" />
+</svg>

@@ -1,0 +1,76 @@
+/*
+ * 瑞光（mizuhikari）デザインシステムのトークン。
+ * デザインシステムの tokens.css の値を写している。値を変えるときは、デザインシステム側と揃える。
+ * デザインシステムは <html data-theme> で切り替えるが、このサイトは JavaScript を出さないため、
+ * OS の prefers-color-scheme に従う。
+ */
+:root {
+  --surface-000: #f8f3ea;
+  --surface-100: #fffcf6;
+  --surface-200: #f1e9db;
+  --surface-300: #e8dcc8;
+  --line: #e4d8c4;
+  --line-strong: #94846b;
+  --ink: #2b241d;
+  --ink-muted: #62574a;
+  --ink-subtle: #736655;
+  --gold-100: #fbefd2;
+  --gold-400: #e2b553;
+  --gold-600: #a8741a;
+  --gold-ink: #6e4a08;
+  --akatsuki-500: #e0784f;
+  --accent: #a9461e;
+  --accent-hover: #923b17;
+  --accent-press: #7d3213;
+  --on-accent: #ffffff;
+  --accent-text: #9c421c;
+  --accent-tint: #fae3d6;
+  --focus: #8a3612;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --tap-min: 44px;
+  --measure-post: 34em;
+  --column-main: 640px;
+  --z-sticky: 10;
+  --font-sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Osaka-Mono', monospace;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-000: #15120e;
+    --surface-100: #1d1914;
+    --surface-200: #28231c;
+    --surface-300: #352e25;
+    --line: #3a3229;
+    --line-strong: #857660;
+    --ink: #f1e9dc;
+    --ink-muted: #c2b5a1;
+    --ink-subtle: #a89b87;
+    --gold-100: #3a2e17;
+    --gold-400: #e6bb5c;
+    --gold-600: #d6a443;
+    --gold-ink: #f0cf86;
+    --akatsuki-500: #ef8c63;
+    --accent: #f0956b;
+    --accent-hover: #f5a883;
+    --accent-press: #e07f55;
+    --on-accent: #24130a;
+    --accent-text: #f4a27c;
+    --accent-tint: #3b2419;
+    --focus: #f4b48f;
+  }
+}

@@ -1,4 +1,5 @@
 ---
+import Logo from '../components/Logo.astro'
 import SocialLinks from '../components/SocialLinks.astro'
 import '../styles/global.css'
 
@@ -29,25 +30,25 @@ const nav = [
   </head>
   <body>
     <header class="site-header">
-      <div class="site-header__inner">
-        <a href="/" class="site-header__title">{siteTitle}</a>
+      <div class="site-header__inner zdk-column">
+        <a href="/" class="site-header__title">
+          <Logo />
+          <span>{siteTitle}</span>
+        </a>
         <nav class="site-header__nav" aria-label="メインメニュー">
           <ul>
             {nav.map((item) => (
               <li><a href={item.href}>{item.text}</a></li>
             ))}
           </ul>
-          <div class="site-header__social">
-            <SocialLinks />
-          </div>
         </nav>
       </div>
     </header>
-    <main>
+    <main class="zdk-column">
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="site-footer__inner">
+      <div class="site-footer__inner zdk-column">
         <SocialLinks />
         <p class="site-footer__copyright">© {new Date().getFullYear()} kou256</p>
       </div>
@@ -59,84 +60,79 @@ const nav = [
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background-color: var(--zdk-bg);
-    border-bottom: 1px solid var(--zdk-divider);
+    z-index: var(--z-sticky);
+    background-color: var(--surface-000);
+    border-bottom: 1px solid var(--line);
   }
 
   .site-header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    max-width: var(--zdk-section-max-width);
-    margin: 0 auto;
-    padding: 0 var(--zdk-section-padding-inline);
-    min-height: 4rem;
+    gap: var(--space-4);
+    min-height: 56px;
   }
 
   .site-header__title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--zdk-text-1);
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: 0.12em;
   }
 
-  .site-header__nav {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+  .site-header__title:hover {
+    text-decoration: none;
   }
 
   .site-header__nav ul {
     display: flex;
-    gap: 1.25rem;
+    gap: var(--space-1);
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .site-header__nav ul a {
-    font-size: 0.875rem;
+  .site-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-md);
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 20px;
     font-weight: 500;
-    color: var(--zdk-text-1);
+    letter-spacing: 0.04em;
+  }
+
+  .site-header__nav a:hover {
+    background-color: var(--surface-200);
+    color: var(--ink);
     text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .site-header__nav ul a:hover {
-    color: var(--zdk-brand-1);
-  }
-
-  /* 狭い画面ではヘッダーのソーシャルリンクを隠し、フッターのものだけにする */
-  @media (max-width: 640px) {
-    .site-header__social {
-      display: none;
-    }
-
-    .site-header__nav ul {
-      gap: 1rem;
-    }
   }
 
   .site-footer {
-    border-top: 1px solid var(--zdk-divider);
-    margin-top: 4rem;
+    margin-top: var(--space-7);
+    border-top: 1px solid var(--line);
   }
 
   .site-footer__inner {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
-    max-width: var(--zdk-section-max-width);
-    margin: 0 auto;
-    padding: 2rem var(--zdk-section-padding-inline);
+    gap: var(--space-2);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
   }
 
   .site-footer__copyright {
     margin: 0;
-    font-size: 0.875rem;
-    color: var(--zdk-text-2);
+    color: var(--ink-subtle);
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0.03em;
   }
 </style>

@@ -4,9 +4,9 @@ import Base from '../layouts/Base.astro'
 
 <Base title="ページが見つかりません">
   <section class="not-found zdk-section">
-    <p class="not-found__code">404</p>
-    <h1 class="not-found__title">ページが見つかりません</h1>
-    <a class="not-found__link" href="/">トップページへ戻る</a>
+    <h1 class="zdk-section__title">ページが見つかりません</h1>
+    <p class="not-found__body">お探しのページは、移動したか削除された可能性があります。</p>
+    <a class="not-found__button" href="/">トップページを表示する</a>
   </section>
 </Base>
 
@@ -15,20 +15,32 @@ import Base from '../layouts/Base.astro'
     text-align: center;
   }
 
-  .not-found__code {
-    margin: 0;
-    font-size: 4rem;
-    font-weight: 700;
-    color: var(--zdk-brand-1);
+  .not-found__body {
+    margin: var(--space-2) 0 var(--space-5);
+    color: var(--ink-muted);
   }
 
-  .not-found__title {
-    margin: 0 0 2rem;
-    font-size: 1.25rem;
-    color: var(--zdk-text-2);
+  /* 主ボタン：accent 地に on-accent */
+  .not-found__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-md);
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
   }
 
-  .not-found__link {
-    color: var(--zdk-brand-1);
+  .not-found__button:hover {
+    background-color: var(--accent-hover);
+    text-decoration: none;
+  }
+
+  .not-found__button:active {
+    background-color: var(--accent-press);
   }
 </style>

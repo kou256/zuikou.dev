@@ -11,7 +11,8 @@
 - `src/components/`: ページで使う部品
 - `src/data/`: スキル（`skills.ts`）とプロジェクト（`projects.ts`）の一覧
 - `src/icons/devicon/`: スキルのアイコン（[devicon](https://devicon.dev/) の SVG、MIT ライセンス）
-- `src/styles/global.css`: サイト全体の色やカードなどの共通スタイル
+- `src/styles/tokens.css`: 瑞光デザインシステムのトークン（色、余白、角丸、書体）
+- `src/styles/global.css`: サイト全体のスタイルと、カードやチップなどの共通クラス
 - `public/`: そのまま配信するファイル（`_headers` など）
 - `astro.config.mjs`: Astroの設定ファイル
 - `wrangler.jsonc`: Cloudflare Workers の設定ファイル

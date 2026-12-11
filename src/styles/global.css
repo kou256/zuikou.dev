@@ -1,41 +1,12 @@
 /*
- * VitePress のデフォルトテーマから外したため、使っていた色の変数をここで定義する。
- * 値は VitePress 1.6 のデフォルトテーマに合わせている。
+ * 瑞光（mizuhikari）デザインシステムに沿ったサイト全体のスタイル。
+ * 読むことが主役：余白とタイポグラフィで区切り、枠や影で飾らない（境界は --line）。
+ * 色は意味のある所だけ：accent は主な操作とリンク、金と暁色は印に使う。
  */
-:root {
-  --zdk-brand-1: #3451b2;
-  --zdk-brand-2: #3a5ccc;
-  --zdk-bg: #ffffff;
-  --zdk-bg-soft: #f6f6f7;
-  --zdk-bg-soft-up: #ebebef;
-  --zdk-text-1: rgba(60, 60, 67);
-  --zdk-text-2: rgba(60, 60, 67, 0.78);
-  --zdk-divider: #e2e2e3;
-  --zdk-tag-bg: #e0e0e0;
-  --zdk-tag-color: #333333;
-  --zdk-tag-primary-bg: #dbeafe;
-  --zdk-tag-primary-color: var(--zdk-brand-1);
-  --zdk-font-family: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --zdk-brand-1: #a8b1ff;
-    --zdk-brand-2: #5c73e7;
-    --zdk-bg: #1b1b1f;
-    --zdk-bg-soft: #202127;
-    --zdk-bg-soft-up: #2f2f35;
-    --zdk-text-1: rgba(255, 255, 245, 0.86);
-    --zdk-text-2: rgba(235, 235, 245, 0.6);
-    --zdk-divider: #2e2e32;
-    --zdk-tag-bg: #32363f;
-    --zdk-tag-color: rgba(255, 255, 245, 0.86);
-    --zdk-tag-primary-bg: rgba(100, 108, 255, 0.16);
-    --zdk-tag-primary-color: var(--zdk-brand-1);
-  }
-}
+@import '@fontsource/zen-kaku-gothic-new/400.css';
+@import '@fontsource/zen-kaku-gothic-new/500.css';
+@import '@fontsource/zen-kaku-gothic-new/700.css';
+@import './tokens.css';
 
 *,
 *::before,
@@ -45,104 +16,128 @@
 
 body {
   margin: 0;
-  background-color: var(--zdk-bg);
-  color: var(--zdk-text-1);
-  font-family: var(--zdk-font-family);
+  background-color: var(--surface-000);
+  color: var(--ink);
+  /* 本文（body）：16px / 30px、字間 0.04em */
+  font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 30px;
+  letter-spacing: 0.04em;
+  line-break: strict;
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
 }
 
-:root {
-  --zdk-section-max-width: 72rem;
-  --zdk-section-padding-inline: 1.5rem;
-  --zdk-section-padding-block: 4rem;
-  --zdk-section-header-gap: 3rem;
-  --zdk-section-title-size: 2.5rem;
-  --zdk-title-gradient: linear-gradient(120deg, var(--zdk-brand-1), var(--zdk-brand-2));
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
 
-  --zdk-grid-gap: 1.5rem;
-  --zdk-grid-min: 18.75rem;
+a:hover {
+  text-decoration: underline;
+}
 
-  --zdk-card-radius: 12px;
-  --zdk-card-padding: 1.5rem;
-  --zdk-card-border: 1px solid var(--zdk-bg-soft);
-  --zdk-card-bg: var(--zdk-bg-soft);
-  --zdk-card-bg-hover: var(--zdk-bg-soft-up);
-  --zdk-card-shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.05);
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
 
-  --zdk-tag-radius: 999px;
-  --zdk-tag-padding-y: 0.25rem;
-  --zdk-tag-padding-x: 0.75rem;
+/* 中央のカラム。PC でも本文はこれ以上広げない */
+.zdk-column {
+  max-width: calc(var(--column-main) + var(--space-4) * 2);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
 }
 
 .zdk-section {
   /* ナビのアンカーで飛んだとき、固定ヘッダーに見出しが隠れないようにする */
-  scroll-margin-top: 4rem;
-  padding: var(--zdk-section-padding-block) var(--zdk-section-padding-inline);
-  max-width: var(--zdk-section-max-width);
-  margin: 0 auto;
+  scroll-margin-top: 72px;
+  padding: var(--space-7) 0;
+}
+
+.zdk-section + .zdk-section {
+  border-top: 1px solid var(--line);
 }
 
 .zdk-section__header {
-  text-align: center;
-  margin-bottom: var(--zdk-section-header-gap);
+  margin-bottom: var(--space-5);
 }
 
+/* 画面タイトル（title）：20px / 30px、太字、字間 0.03em */
 .zdk-section__title {
-  font-size: var(--zdk-section-title-size);
-  font-weight: 700;
-  margin: 0 0 1rem;
-  background: var(--zdk-title-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  line-height: 1.5;
-  padding: 0.2em 0;
-  border: none;
-}
-
-.zdk-section__subtitle {
   margin: 0;
-  color: var(--zdk-text-2);
-  font-size: 1.1rem;
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-.zdk-grid {
-  display: grid;
-  gap: var(--zdk-grid-gap);
-  grid-template-columns: repeat(auto-fit, minmax(var(--zdk-grid-min), 1fr));
+/* 補助の文（body-sm）：14px / 24px */
+.zdk-section__subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.03em;
 }
 
+/* 区切り見出し（heading）：17px / 28px、太字、字間 0.02em */
+.zdk-heading {
+  margin: 0 0 var(--space-3);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* 投稿カードと同じ面：surface-100、境界は line、影は付けない */
 .zdk-card {
-  background-color: var(--zdk-card-bg);
-  border-radius: var(--zdk-card-radius);
-  padding: var(--zdk-card-padding);
-  border: var(--zdk-card-border);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  text-decoration: none;
+  display: block;
+  background-color: var(--surface-100);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
   color: inherit;
 }
 
-.zdk-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--zdk-card-shadow-hover);
-  background-color: var(--zdk-card-bg-hover);
+a.zdk-card:hover {
+  background-color: var(--surface-200);
+  text-decoration: none;
 }
 
-.zdk-tags {
+a.zdk-card:active {
+  background-color: var(--surface-300);
+}
+
+.zdk-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.zdk-tag {
+/* チップ：操作できなくても、ほかのチップと揃えて line-strong の枠にする */
+.zdk-chip {
   display: inline-flex;
   align-items: center;
-  background-color: var(--zdk-tag-bg);
-  color: var(--zdk-tag-color);
-  border-radius: var(--zdk-tag-radius);
-  padding: var(--zdk-tag-padding-y) var(--zdk-tag-padding-x);
-  font-size: 0.85rem;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-100);
+  color: var(--ink);
+  /* label：14px / 20px、500、字間 0.04em */
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
