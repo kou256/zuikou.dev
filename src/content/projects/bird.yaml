@@ -1,7 +1,7 @@
 title: Bird
 description:
-  - FlappyBird風のゲーム
-  - Defoldで作成
-tags: [Game, Defold]
+  - Flappy Bird 風のゲーム
+  - Defold で作成
+tags: [ゲーム, Defold]
 link: https://github.com/kou256/Bird
 order: 1

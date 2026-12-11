@@ -9,13 +9,13 @@ type Props = {
 }
 
 const siteTitle = 'zuikou.dev'
-const { title, description = 'kou256のポートフォリオサイト' } = Astro.props
+const { title, description = 'kou256 のポートフォリオサイトです。' } = Astro.props
 const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle
 
 const nav = [
-  { text: 'Home', href: '/' },
-  { text: 'About me', href: '/#skills' },
-  { text: 'Projects', href: '/#projects' },
+  { text: 'ホーム', href: '/' },
+  { text: 'スキル', href: '/#skills' },
+  { text: 'プロジェクト', href: '/#projects' },
 ]
 ---
 
