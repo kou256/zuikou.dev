@@ -51,6 +51,9 @@ const nav = [
       <div class="site-footer__inner zdk-column">
         <SocialLinks />
         <p class="site-footer__copyright">© {new Date().getFullYear()} kou256</p>
+        <p class="site-footer__credit">
+          アイコン：<a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer">devicon</a>（MIT）、<a href="https://simpleicons.org/" target="_blank" rel="noopener noreferrer">Simple Icons</a>（CC0-1.0）。ロゴは各社の商標です。
+        </p>
       </div>
     </footer>
   </body>
@@ -128,11 +131,18 @@ const nav = [
     padding-bottom: var(--space-6);
   }
 
-  .site-footer__copyright {
+  .site-footer__copyright,
+  .site-footer__credit {
     margin: 0;
     color: var(--ink-subtle);
     font-size: 13px;
     line-height: 20px;
     letter-spacing: 0.03em;
+    text-align: center;
+  }
+
+  .site-footer__credit a {
+    color: inherit;
+    text-decoration: underline;
   }
 </style>
