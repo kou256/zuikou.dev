@@ -26,12 +26,6 @@ const nav = [
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.17.0/devicon.min.css"
-      integrity="sha384-6iv3tXABd3c9DYulXujJl8n22ahn/12f45MomxoPv6jBX4LBE4gNJjfkx5mAKIqR"
-      crossorigin="anonymous"
-    />
   </head>
   <body>
     <header class="site-header">
@@ -43,13 +37,21 @@ const nav = [
               <li><a href={item.href}>{item.text}</a></li>
             ))}
           </ul>
-          <SocialLinks />
+          <div class="site-header__social">
+            <SocialLinks />
+          </div>
         </nav>
       </div>
     </header>
     <main>
       <slot />
     </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <SocialLinks />
+        <p class="site-footer__copyright">© {new Date().getFullYear()} kou256</p>
+      </div>
+    </footer>
   </body>
 </html>
 
@@ -71,7 +73,6 @@ const nav = [
     margin: 0 auto;
     padding: 0 var(--zdk-section-padding-inline);
     min-height: 4rem;
-    flex-wrap: wrap;
   }
 
   .site-header__title {
@@ -105,5 +106,37 @@ const nav = [
 
   .site-header__nav ul a:hover {
     color: var(--zdk-brand-1);
+  }
+
+  /* 狭い画面ではヘッダーのソーシャルリンクを隠し、フッターのものだけにする */
+  @media (max-width: 640px) {
+    .site-header__social {
+      display: none;
+    }
+
+    .site-header__nav ul {
+      gap: 1rem;
+    }
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--zdk-divider);
+    margin-top: 4rem;
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: var(--zdk-section-max-width);
+    margin: 0 auto;
+    padding: 2rem var(--zdk-section-padding-inline);
+  }
+
+  .site-footer__copyright {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--zdk-text-2);
   }
 </style>

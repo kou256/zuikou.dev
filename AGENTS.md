@@ -6,6 +6,7 @@
 - `src/layouts/Base.astro` は全ページ共通の head、ヘッダー、ナビ、ソーシャルリンクを持ちます。
 - `src/components/` はページで使う Astro コンポーネントを配置します（例: `Projects.astro`, `Skills.astro`）。
 - `src/data/` はスキルとプロジェクトの一覧データです。
+- `src/icons/devicon/` はスキルのアイコン（devicon の SVG、MIT）です。色は `currentColor` にしてあります。スキルを足すときは、devicon の npm パッケージから SVG を取り、`fill` を外して置きます。
 - `src/styles/global.css` は色の変数（`--zdk-*`）と共通クラス（`zdk-section` など）を管理します。
 - `public/` はそのまま配信するファイルです（`_headers` など）。
 - `astro.config.mjs` は Astro の設定です。
@@ -56,7 +57,7 @@
 - 実行したコマンド（例: `pnpm build`）を PR 説明に記載します。
 
 ## 設定・デプロイ注意点
-- ナビゲーションやメタデータは `src/layouts/Base.astro`、ソーシャルリンクは `src/components/SocialLinks.astro` を更新します。
+- ナビゲーション、フッター、メタデータは `src/layouts/Base.astro`、ソーシャルリンクは `src/components/SocialLinks.astro` を更新します。
 - サイトは Cloudflare Workers（Static Assets）でホスティングしています。Worker の設定は `wrangler.jsonc` で管理します。
 - デプロイは Cloudflare の Workers Builds（Git 連携）で行います。`master` への push で本番デプロイ、その他のブランチでは Preview URL が発行されます。ビルド設定はリポジトリではなく Cloudflare ダッシュボードにあります。
 - `wrangler.jsonc` の `compatibility_date` は Renovate では更新されないため、定期的に見直します。

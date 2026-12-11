@@ -10,6 +10,7 @@
 - `src/layouts/Base.astro`: 全ページ共通のhead、ヘッダー、ナビゲーション
 - `src/components/`: ページで使う部品
 - `src/data/`: スキル（`skills.ts`）とプロジェクト（`projects.ts`）の一覧
+- `src/icons/devicon/`: スキルのアイコン（[devicon](https://devicon.dev/) の SVG、MIT ライセンス）
 - `src/styles/global.css`: サイト全体の色やカードなどの共通スタイル
 - `public/`: そのまま配信するファイル（`_headers` など）
 - `astro.config.mjs`: Astroの設定ファイル
