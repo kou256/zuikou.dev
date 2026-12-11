@@ -19,10 +19,8 @@ body {
   background-color: var(--surface-000);
   color: var(--ink);
   /* 本文（body）：16px / 30px、字間 0.04em */
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 30px;
-  letter-spacing: 0.04em;
+  font: var(--font-body);
+  letter-spacing: var(--tracking-body);
   line-break: strict;
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
@@ -66,28 +64,23 @@ a:hover {
 /* 画面タイトル（title）：20px / 30px、太字、字間 0.03em */
 .zdk-section__title {
   margin: 0;
-  font-size: 20px;
-  line-height: 30px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font: var(--font-title);
+  letter-spacing: var(--tracking-title);
 }
 
 /* 補助の文（body-sm）：14px / 24px */
 .zdk-section__subtitle {
   margin: var(--space-1) 0 0;
   color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 24px;
-  letter-spacing: 0.03em;
+  font: var(--font-body-sm);
+  letter-spacing: var(--tracking-body-sm);
 }
 
 /* 区切り見出し（heading）：17px / 28px、太字、字間 0.02em */
 .zdk-heading {
   margin: 0 0 var(--space-3);
-  font-size: 17px;
-  line-height: 28px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font: var(--font-heading);
+  letter-spacing: var(--tracking-heading);
 }
 
 /* 投稿カードと同じ面：surface-100、境界は line、影は付けない */
@@ -129,11 +122,8 @@ a.zdk-card:active {
   border-radius: var(--radius-pill);
   background-color: var(--surface-100);
   color: var(--ink);
-  /* label：14px / 20px、500、字間 0.04em */
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
 }
 
 @media (prefers-reduced-motion: reduce) {

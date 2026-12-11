@@ -46,6 +46,25 @@
   /* zuikou.dev 独自：固定ヘッダーの高さ */
   --header-height: 56px;
   --font-sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  /* 文字の型（瑞光の type スタイル）。font と letter-spacing を対で使う */
+  --font-display: 700 28px / 40px var(--font-sans);
+  --tracking-display: 0.04em;
+  --font-title: 700 20px / 30px var(--font-sans);
+  --tracking-title: 0.03em;
+  --font-heading: 700 17px / 28px var(--font-sans);
+  --tracking-heading: 0.02em;
+  --font-body: 400 16px / 30px var(--font-sans);
+  --tracking-body: 0.04em;
+  --font-body-sm: 400 14px / 24px var(--font-sans);
+  --tracking-body-sm: 0.03em;
+  --font-label: 500 14px / 20px var(--font-sans);
+  --tracking-label: 0.04em;
+  --font-meta: 400 13px / 20px var(--font-sans);
+  --tracking-meta: 0.03em;
+  --font-caption: 500 12px / 16px var(--font-sans);
+  --tracking-caption: 0.04em;
+  /* ロゴの名前の字間 */
+  --tracking-logo: 0.12em;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Osaka-Mono', monospace;
 
   color-scheme: light dark;

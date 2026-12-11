@@ -83,7 +83,7 @@ const nav = [
     min-height: var(--tap-min);
     color: var(--ink);
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--tracking-logo);
     white-space: nowrap;
   }
 
@@ -106,10 +106,8 @@ const nav = [
     padding: 0 var(--space-2);
     border-radius: var(--radius-md);
     color: var(--ink-muted);
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
+    font: var(--font-label);
+    letter-spacing: var(--tracking-label);
     white-space: nowrap;
   }
 
@@ -153,9 +151,8 @@ const nav = [
   .site-footer__credit {
     margin: 0;
     color: var(--ink-subtle);
-    font-size: 13px;
-    line-height: 20px;
-    letter-spacing: 0.03em;
+    font: var(--font-meta);
+    letter-spacing: var(--tracking-meta);
     text-align: center;
   }
 
