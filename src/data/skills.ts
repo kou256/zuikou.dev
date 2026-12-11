@@ -11,7 +11,7 @@ export type SkillCategory = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: '言語',
+    title: 'Languages',
     items: [
       { name: 'C', icon: 'c-original' },
       { name: 'C++', icon: 'cplusplus-plain' },
@@ -25,7 +25,7 @@ export const skillCategories: SkillCategory[] = [
     ]
   },
   {
-    title: 'フレームワーク・ライブラリ',
+    title: 'Frameworks & Libraries',
     items: [
       { name: 'Unity', icon: 'unity-plain' },
       { name: 'Vue.js', icon: 'vuejs-plain' },
@@ -37,14 +37,14 @@ export const skillCategories: SkillCategory[] = [
     ]
   },
   {
-    title: 'テスト・UI ドキュメント',
+    title: 'Testing & UI Docs',
     items: [
       { name: 'Vitest', icon: 'vitest-plain' },
       { name: 'Storybook', icon: 'storybook-plain' },
     ]
   },
   {
-    title: 'クラウド・インフラ',
+    title: 'Cloud & Infrastructure',
     items: [
       { name: 'Firebase', icon: 'firebase-plain' },
       { name: 'Azure', icon: 'azure-plain' },

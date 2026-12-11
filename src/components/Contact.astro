@@ -1,23 +1,22 @@
 ---
-const email = 'kou256@zuikou.dev'
+import SocialLinks from './SocialLinks.astro'
 ---
 
 <section id="contact" class="contact zdk-section">
-  <h2 class="zdk-section__title">連絡先</h2>
-  <p class="contact__body">ご連絡はメールでお願いします。</p>
-  <p class="contact__address">{email}</p>
-  <a class="zdk-button" href={`mailto:${email}`}>メールを送る</a>
+  <h2 class="zdk-section__title">Contact</h2>
+  <p class="contact__body">メールや SNS からご連絡ください。</p>
+  <div class="contact__links">
+    <SocialLinks />
+  </div>
 </section>
 
 <style>
   .contact__body {
-    margin: var(--space-3) 0 0;
+    margin: var(--space-3) 0 var(--space-2);
   }
 
-  .contact__address {
-    margin: 0 0 var(--space-3);
-    font: var(--font-heading);
-    letter-spacing: var(--tracking-heading);
-    user-select: all;
+  /* アイコンの見た目の左端を本文にそろえる（タップ域 44px とアイコン 20px の差の半分） */
+  .contact__links {
+    margin-inline-start: calc((var(--tap-min) - 20px) / -2);
   }
 </style>
