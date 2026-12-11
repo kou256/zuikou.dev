@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro'
+import Logo from '../components/Logo.astro'
 import Projects from '../components/Projects.astro'
 import Skills from '../components/Skills.astro'
 ---
 
 <Base>
   <section class="hero">
+    <Logo size={48} />
     <h1 class="hero__name">zuikou.dev</h1>
   </section>
   <Skills />
@@ -14,17 +16,17 @@ import Skills from '../components/Skills.astro'
 
 <style>
   .hero {
-    max-width: var(--zdk-section-max-width);
-    margin: 0 auto;
-    padding: 6rem var(--zdk-section-padding-inline) 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-8) 0 var(--space-7);
+    border-bottom: 1px solid var(--line);
   }
 
+  /* display：28px / 40px、太字、字間 0.04em。ロゴの組み方に合わせて字間を広げる */
   .hero__name {
     margin: 0;
-    font-size: clamp(2.5rem, 8vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.4px;
-    color: var(--zdk-brand-1);
+    font: var(--font-display);
+    letter-spacing: var(--tracking-logo);
   }
 </style>

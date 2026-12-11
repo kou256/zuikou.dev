@@ -1,6 +1,5 @@
 ---
-// GitHub と Mastodon のアイコンは Simple Icons（CC0-1.0）の SVG を使う。https://simpleicons.org/
-// Pleroma のアイコンは https://www.svgrepo.com の SVG を使う。
+// GitHub、Mastodon、Pleroma のアイコンは Simple Icons（CC0-1.0）の SVG を使う。https://simpleicons.org/
 const links = [
   {
     label: 'GitHub',
@@ -35,7 +34,7 @@ const links = [
 <style>
   .social-links {
     display: flex;
-    gap: 0.25rem;
+    gap: var(--space-1);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -45,13 +44,14 @@ const links = [
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    color: var(--zdk-text-2);
-    transition: color 0.2s ease;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: var(--radius-md);
+    color: var(--ink-muted);
   }
 
   .social-links a:hover {
-    color: var(--zdk-text-1);
+    background-color: var(--surface-200);
+    color: var(--ink);
   }
 </style>
