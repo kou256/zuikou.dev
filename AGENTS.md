@@ -9,7 +9,7 @@
 - `src/icons/devicon/` はスキルのアイコン（devicon の SVG、MIT）です。色は `currentColor` にしてあります。スキルを足すときは、devicon の npm パッケージから SVG を取り、`fill` を外して置きます。
 - デザインは「瑞光（mizuhikari）」デザインシステムに沿っています。`src/styles/tokens.css` はその色・余白・角丸・書体のトークンの写しです。値を直接書かず、`var(--surface-100)` のようにトークンを参照します。文字の大きさは `font: var(--font-label); letter-spacing: var(--tracking-label);` のように、瑞光の文字の型（display / title / heading / body / body-sm / label / meta / caption）を対で使います。
 - `src/styles/global.css` は全体のスタイルと共通クラス（`zdk-column`、`zdk-section`、`zdk-card`、`zdk-chip` など）を管理します。
-- `public/` はそのまま配信するファイルです（`_headers` など）。
+- `public/` はそのまま配信するファイルです（`_headers` など）。ファビコン（`favicon.svg` / `favicon.ico` / `apple-touch-icon.png`）はロゴの仮の印から作っています。正式なロゴができたら三つとも差し替えます。
 - `astro.config.mjs` は Astro の設定です。
 
 ## ビルド・テスト・開発コマンド
