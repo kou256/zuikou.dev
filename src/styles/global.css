@@ -131,3 +131,25 @@ a.zdk-card:active {
     scroll-behavior: auto;
   }
 }
+
+/* 主ボタン：accent 地に on-accent */
+.zdk-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
+}
+
+.zdk-button:hover {
+  background-color: var(--accent-hover);
+  text-decoration: none;
+}
+
+.zdk-button:active {
+  background-color: var(--accent-press);
+}

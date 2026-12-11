@@ -1,0 +1,23 @@
+---
+const email = 'kou256@zuikou.dev'
+---
+
+<section id="contact" class="contact zdk-section">
+  <h2 class="zdk-section__title">連絡先</h2>
+  <p class="contact__body">ご連絡はメールでお願いします。</p>
+  <p class="contact__address">{email}</p>
+  <a class="zdk-button" href={`mailto:${email}`}>メールを送る</a>
+</section>
+
+<style>
+  .contact__body {
+    margin: var(--space-3) 0 0;
+  }
+
+  .contact__address {
+    margin: 0 0 var(--space-3);
+    font: var(--font-heading);
+    letter-spacing: var(--tracking-heading);
+    user-select: all;
+  }
+</style>

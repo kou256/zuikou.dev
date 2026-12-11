@@ -13,9 +13,9 @@ const { title, description = 'kou256 のポートフォリオサイトです。'
 const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle
 
 const nav = [
-  { text: 'ホーム', href: '/' },
-  { text: 'スキル', href: '/#skills' },
+  { text: '自己紹介', href: '/#about' },
   { text: 'プロジェクト', href: '/#projects' },
+  { text: '連絡先', href: '/#contact' },
 ]
 ---
 
@@ -115,7 +115,7 @@ const nav = [
   }
 
   /* 狭い画面ではロゴだけを残し、サイト名は読み上げ用に残して見た目から隠す */
-  @media (max-width: 399px) {
+  @media (max-width: 479px) {
     .site-header__title-text {
       position: absolute;
       width: 1px;
