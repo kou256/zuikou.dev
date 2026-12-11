@@ -9,7 +9,8 @@
     - `404.astro`: 存在しないURLで表示するページ
 - `src/layouts/Base.astro`: 全ページ共通のhead、ヘッダー、ナビゲーション
 - `src/components/`: ページで使う部品
-- `src/data/`: スキル（`skills.ts`）とプロジェクト（`projects.ts`）の一覧
+- `src/data/`: スキル（`skills.ts`）の一覧
+- `src/content/projects/`: プロジェクト（1 件 1 ファイルの YAML。項目は `src/content.config.ts` で定義）
 - `src/icons/devicon/`: スキルのアイコン（[devicon](https://devicon.dev/) の SVG、MIT ライセンス）
 - `src/styles/tokens.css`: 瑞光デザインシステムのトークン（色、余白、角丸、書体）
 - `src/styles/global.css`: サイト全体のスタイルと、カードやチップなどの共通クラス

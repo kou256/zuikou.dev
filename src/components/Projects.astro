@@ -1,5 +1,9 @@
 ---
-import { projects } from '../data/projects'
+import { getCollection } from 'astro:content'
+
+const projects = (await getCollection('projects'))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.order - b.order)
 ---
 
 <section id="projects" class="projects zdk-section">

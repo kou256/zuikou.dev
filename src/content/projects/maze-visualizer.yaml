@@ -1,0 +1,7 @@
+title: MazeVisualizer
+description:
+  - 暇つぶしに迷路生成アルゴリズムの可視化したもの
+  - C#で作成
+tags: [Algorithm, C#, Visualization]
+link: https://github.com/kou256/MazeVisualizer
+order: 2
