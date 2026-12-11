@@ -43,6 +43,8 @@
   --measure-post: 34em;
   --column-main: 640px;
   --z-sticky: 10;
+  /* zuikou.dev 独自：固定ヘッダーの高さ */
+  --header-height: 56px;
   --font-sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Osaka-Mono', monospace;
 
