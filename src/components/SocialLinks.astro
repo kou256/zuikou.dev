@@ -1,6 +1,18 @@
 ---
 // GitHub、Mastodon、Pleroma のアイコンは Simple Icons（CC0-1.0）の SVG を使う。https://simpleicons.org/
-const links = [
+// メールのアイコン（封筒）はこのサイトで描いたもの。
+type Link = {
+  label: string
+  href: string
+  path: string
+}
+
+const links: Link[] = [
+  {
+    label: 'メール（kou256@zuikou.dev）',
+    href: 'mailto:kou256@zuikou.dev',
+    path: 'M2 5h20v14H2zM4 7v10h16V7zM4 7l8 5.3L20 7v2.3l-8 5.3-8-5.3z',
+  },
   {
     label: 'GitHub',
     href: 'https://github.com/kou256',
@@ -22,8 +34,13 @@ const links = [
 <ul class="social-links">
   {links.map((link) => (
     <li>
-      <a href={link.href} target="_blank" rel="noopener noreferrer me" aria-label={link.label} title={link.label}>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <a
+        href={link.href}
+        {...(link.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer me' })}
+        aria-label={link.label}
+        title={link.label}
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
           <path d={link.path} />
         </svg>
       </a>
