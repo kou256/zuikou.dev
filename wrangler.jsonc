@@ -3,7 +3,7 @@
   // Worker 名にドットは使えないため、サイト名のドットをハイフンにする。
   "name": "zuikou-dev",
   // Renovate では更新されないため、定期的に見直す。
-  "compatibility_date": "2026-12-10",
+  "compatibility_date": "2026-12-17",
   "assets": {
     // Astro のビルド成果物をそのまま配信する。Worker スクリプトは持たない。
     "directory": "./dist",
