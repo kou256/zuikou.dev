@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro'
+import { getAllTags, getBlogPosts, getTagUrl } from '../../lib/blog'
+
+const tags = getAllTags(await getBlogPosts())
+---
+
+<Base title="Tags" description="ブログ記事のタグ一覧です。">
+  <section class="zdk-section">
+    <div class="zdk-section__header">
+      <h1 class="zdk-section__title">Tags</h1>
+      <p class="zdk-section__subtitle">タグから記事を探せます。</p>
+    </div>
+
+    {tags.length > 0 ? (
+      <ul class="zdk-chips tags__list">
+        {tags.map(({ tag, count }) => (
+          <li>
+            <a class="zdk-chip" href={getTagUrl(tag)}>
+              {tag}
+              <span class="tags__count">({count})</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="tags__empty">まだタグはありません。</p>
+    )}
+
+    <p class="tags__back">
+      <a href="/blog/">← 記事一覧に戻る</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .tags__list {
+    margin-bottom: var(--space-6);
+  }
+
+  .tags__count {
+    color: var(--ink-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tags__empty {
+    margin: 0 0 var(--space-6);
+    color: var(--ink-muted);
+    font: var(--font-body-sm);
+    letter-spacing: var(--tracking-body-sm);
+  }
+
+  .tags__back {
+    margin: 0;
+    font: var(--font-label);
+    letter-spacing: var(--tracking-label);
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import { formatDate, getPostUrl, getTagUrl, type BlogPost } from '../lib/blog'
+
+type Props = {
+  post: BlogPost
+  headingLevel?: 'h2' | 'h3'
+}
+
+const { post, headingLevel = 'h2' } = Astro.props
+const Heading = headingLevel
+const formattedDate = formatDate(post.data.date)
+---
+
+<article class="post-card zdk-card">
+  <div class="post-card__meta">
+    <time class="post-card__date" datetime={formattedDate}>{formattedDate}</time>
+    {post.data.draft && <span class="zdk-badge">下書き</span>}
+  </div>
+  <Heading class="zdk-heading post-card__title">
+    <a class="post-card__link" href={getPostUrl(post.id)}>{post.data.title}</a>
+  </Heading>
+  <p class="post-card__description">{post.data.description}</p>
+  {post.data.tags.length > 0 && (
+    <ul class="zdk-chips">
+      {post.data.tags.map((tag) => (
+        <li>
+          <a class="zdk-chip post-card__tag" href={getTagUrl(tag)}>{tag}</a>
+        </li>
+      ))}
+    </ul>
+  )}
+</article>
+
+<style>
+  .post-card {
+    position: relative;
+  }
+
+  .post-card:hover {
+    background-color: var(--surface-200);
+  }
+
+  .post-card:active {
+    background-color: var(--surface-300);
+  }
+
+  .post-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-1);
+  }
+
+  .post-card__date {
+    color: var(--ink-subtle);
+    font: var(--font-meta);
+    letter-spacing: var(--tracking-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-card__title {
+    margin-bottom: var(--space-2);
+  }
+
+  /* <a> を入れ子にせず、カード全体のクリックとタグの個別リンクを両立させる */
+  .post-card__link {
+    color: var(--ink);
+  }
+
+  .post-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .post-card__link:hover {
+    text-decoration: none;
+  }
+
+  .post-card__description {
+    margin: 0 0 var(--space-4);
+    max-width: var(--measure-post);
+    color: var(--ink-muted);
+    font: var(--font-body-sm);
+    letter-spacing: var(--tracking-body-sm);
+  }
+
+  .post-card__description:last-child {
+    margin-bottom: 0;
+  }
+
+  /* カード内のタグは小さめのチップ（caption の大きさ）にし、前面に出して押せるようにする */
+  .post-card__tag {
+    position: relative;
+    z-index: 1;
+    min-height: 28px;
+    padding: 0 var(--space-3);
+    border-color: var(--line);
+    background-color: var(--surface-000);
+    color: var(--ink-muted);
+    font: var(--font-caption);
+    letter-spacing: var(--tracking-caption);
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import BlogPostCard from '../../components/BlogPostCard.astro'
+import Base from '../../layouts/Base.astro'
+import { getAllTags, getBlogPosts, getPostsByTag, type BlogPost } from '../../lib/blog'
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts()
+  const tags = getAllTags(posts)
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: getPostsByTag(posts, tag),
+    },
+  }))
+}
+
+type Props = {
+  tag: string
+  posts: BlogPost[]
+}
+
+const { tag, posts } = Astro.props
+---
+
+<Base title={`タグ: ${tag}`} description={`「${tag}」タグの記事一覧です。`}>
+  <section class="zdk-section">
+    <div class="zdk-section__header">
+      <h1 class="zdk-section__title">#{tag}</h1>
+      <p class="zdk-section__subtitle">{posts.length} 件の記事</p>
+      <p class="tag-page__links">
+        <a href="/tags/">タグ一覧</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/">記事一覧</a>
+      </p>
+    </div>
+
+    <ul class="tag-page__list">
+      {posts.map((post) => (
+        <li>
+          <BlogPostCard post={post} headingLevel="h2" />
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .tag-page__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    color: var(--ink-subtle);
+    font: var(--font-meta);
+    letter-spacing: var(--tracking-meta);
+  }
+
+  .tag-page__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
