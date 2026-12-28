@@ -153,3 +153,149 @@ a.zdk-card:active {
 .zdk-button:active {
   background-color: var(--accent-press);
 }
+
+a.zdk-chip:hover {
+  background-color: var(--surface-200);
+  text-decoration: none;
+}
+
+a.zdk-chip:active {
+  background-color: var(--surface-300);
+}
+
+/* 状態ラベル：金色の地と文字で控えめに目立たせる（下書きなど） */
+.zdk-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--gold-100);
+  color: var(--gold-ink);
+  font: var(--font-caption);
+  letter-spacing: var(--tracking-caption);
+}
+
+/* 記事本文（Markdown の描画領域） */
+.zdk-prose {
+  max-width: var(--measure-post);
+}
+
+.zdk-prose > :first-child {
+  margin-top: 0;
+}
+
+.zdk-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.zdk-prose h2 {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  margin: var(--space-7) 0 var(--space-3);
+  font: var(--font-title);
+  letter-spacing: var(--tracking-title);
+}
+
+.zdk-prose h3 {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  margin: var(--space-6) 0 var(--space-2);
+  font: var(--font-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.zdk-prose h4 {
+  margin: var(--space-5) 0 var(--space-2);
+  font: var(--font-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+}
+
+.zdk-prose p {
+  margin: 0 0 var(--space-4);
+}
+
+.zdk-prose ul,
+.zdk-prose ol {
+  margin: 0 0 var(--space-4);
+  padding-left: 1.5em;
+}
+
+.zdk-prose li + li {
+  margin-top: var(--space-1);
+}
+
+.zdk-prose blockquote {
+  margin: var(--space-5) 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--gold-400);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background-color: var(--surface-100);
+  color: var(--ink-muted);
+}
+
+.zdk-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.zdk-prose hr {
+  margin: var(--space-6) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.zdk-prose :not(pre) > code {
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-200);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  letter-spacing: 0;
+}
+
+.zdk-prose pre.astro-code {
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-100) !important;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zdk-prose pre.astro-code,
+  .zdk-prose pre.astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+.zdk-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--space-5) 0;
+  border-radius: var(--radius-md);
+}
+
+.zdk-prose table {
+  width: 100%;
+  margin: var(--space-5) 0;
+  border-collapse: collapse;
+  font: var(--font-body-sm);
+  letter-spacing: var(--tracking-body-sm);
+}
+
+.zdk-prose th,
+.zdk-prose td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.zdk-prose th {
+  color: var(--ink);
+  font-weight: 700;
+}

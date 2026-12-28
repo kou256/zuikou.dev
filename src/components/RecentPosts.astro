@@ -1,0 +1,57 @@
+---
+import BlogPostCard from './BlogPostCard.astro'
+import { getBlogPosts } from '../lib/blog'
+
+const posts = (await getBlogPosts()).slice(0, 3)
+---
+
+<section id="blog" class="recent-posts zdk-section">
+  <div class="zdk-section__header recent-posts__header">
+    <h2 class="zdk-section__title">Blog</h2>
+    <a class="recent-posts__all" href="/blog/">すべての記事を見る →</a>
+  </div>
+
+  {posts.length > 0 ? (
+    <ul class="recent-posts__list">
+      {posts.map((post) => (
+        <li>
+          <BlogPostCard post={post} headingLevel="h3" />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="recent-posts__empty">まだ記事はありません。</p>
+  )}
+</section>
+
+<style>
+  .recent-posts__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .recent-posts__all {
+    font: var(--font-label);
+    letter-spacing: var(--tracking-label);
+    white-space: nowrap;
+  }
+
+  .recent-posts__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recent-posts__empty {
+    margin: 0;
+    color: var(--ink-muted);
+    font: var(--font-body-sm);
+    letter-spacing: var(--tracking-body-sm);
+  }
+</style>

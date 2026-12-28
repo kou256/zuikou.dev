@@ -15,4 +15,18 @@ const projects = defineCollection({
   }),
 })
 
-export const collections = { projects }
+// ブログ：src/content/blog/ に 1 記事 1 ファイルの Markdown で置く。ファイル名がスラッグ（id）になる。
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    tags: z
+      .array(z.string().min(1).refine((tag) => !tag.includes('/'), 'タグに "/" は使えません'))
+      .default([]),
+    description: z.string(),
+    draft: z.boolean().default(false),
+  }),
+})
+
+export const collections = { projects, blog }

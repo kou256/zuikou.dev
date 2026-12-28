@@ -1,0 +1,183 @@
+---
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { formatDate, getBlogPosts, getPostUrl, getTagUrl, type BlogPost } from '../../lib/blog'
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts()
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      // posts は日付降順なので、次が古い記事（前へ）、前が新しい記事（次へ）
+      prevPost: posts[index + 1] ?? null,
+      nextPost: posts[index - 1] ?? null,
+    },
+  }))
+}
+
+type Props = {
+  post: BlogPost
+  prevPost: BlogPost | null
+  nextPost: BlogPost | null
+}
+
+const { post, prevPost, nextPost } = Astro.props
+const { Content } = await render(post)
+const formattedDate = formatDate(post.data.date)
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={post.data.date}
+  tags={post.data.tags}
+  noindex={post.data.draft}
+>
+  <article class="zdk-section post">
+    <header class="post__header">
+      <div class="post__meta">
+        <time class="post__date" datetime={formattedDate}>{formattedDate}</time>
+        {post.data.draft && <span class="zdk-badge">下書き</span>}
+      </div>
+      <h1 class="post__title">{post.data.title}</h1>
+      {post.data.tags.length > 0 && (
+        <ul class="zdk-chips">
+          {post.data.tags.map((tag) => (
+            <li>
+              <a class="zdk-chip post__tag" href={getTagUrl(tag)}>{tag}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <div class="zdk-prose post__body">
+      <Content />
+    </div>
+
+    <footer class="post__footer">
+      {(prevPost || nextPost) && (
+        <nav class="post__pager" aria-label="前後の記事">
+          <div class="post__pager-item">
+            {prevPost && (
+              <a href={getPostUrl(prevPost.id)} rel="prev">
+                <span class="post__pager-label">← 前の記事</span>
+                <span class="post__pager-title">{prevPost.data.title}</span>
+              </a>
+            )}
+          </div>
+          <div class="post__pager-item post__pager-item--next">
+            {nextPost && (
+              <a href={getPostUrl(nextPost.id)} rel="next">
+                <span class="post__pager-label">次の記事 →</span>
+                <span class="post__pager-title">{nextPost.data.title}</span>
+              </a>
+            )}
+          </div>
+        </nav>
+      )}
+      <p class="post__back">
+        <a href="/blog/">← 記事一覧に戻る</a>
+      </p>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .post__header {
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .post__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .post__date {
+    color: var(--ink-subtle);
+    font: var(--font-meta);
+    letter-spacing: var(--tracking-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post__title {
+    margin: 0 0 var(--space-4);
+    font: var(--font-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .post__tag {
+    min-height: 28px;
+    padding: 0 var(--space-3);
+    border-color: var(--line);
+    color: var(--ink-muted);
+    font: var(--font-caption);
+    letter-spacing: var(--tracking-caption);
+  }
+
+  .post__footer {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .post__pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .post__pager-item a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    color: var(--ink);
+  }
+
+  .post__pager-item a:hover {
+    text-decoration: none;
+  }
+
+  .post__pager-item a:hover .post__pager-title {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+
+  .post__pager-item--next {
+    text-align: right;
+  }
+
+  .post__pager-label {
+    color: var(--ink-subtle);
+    font: var(--font-meta);
+    letter-spacing: var(--tracking-meta);
+  }
+
+  .post__pager-title {
+    font: var(--font-label);
+    letter-spacing: var(--tracking-label);
+  }
+
+  .post__back {
+    margin: 0;
+    font: var(--font-label);
+    letter-spacing: var(--tracking-label);
+  }
+
+  @media (max-width: 479px) {
+    .post__pager {
+      grid-template-columns: 1fr;
+    }
+
+    .post__pager-item--next {
+      text-align: left;
+    }
+  }
+</style>

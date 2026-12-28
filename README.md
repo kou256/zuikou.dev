@@ -5,17 +5,22 @@
 
 ## ディレクトリ構成
 - `src/pages/`: ページ。ファイルの場所がそのままURLになる
-    - `index.astro`: トップページ（スキルとプロジェクト）
+    - `index.astro`: トップページ（スキル、プロジェクト、最新記事）
+    - `blog/`: ブログ一覧（`/blog/`）と記事ページ（`/blog/<slug>/`）
+    - `tags/`: タグ一覧（`/tags/`）とタグ別記事一覧（`/tags/<tag>/`）
+    - `rss.xml.ts`: RSS フィード（`/rss.xml`）
     - `404.astro`: 存在しないURLで表示するページ
-- `src/layouts/Base.astro`: 全ページ共通のhead、ヘッダー、ナビゲーション
+- `src/layouts/Base.astro`: 全ページ共通のhead（OGP・RSS・sitemap を含む）、ヘッダー、ナビゲーション
 - `src/components/`: ページで使う部品
 - `src/data/`: スキル（`skills.ts`）の一覧
+- `src/lib/blog.ts`: ブログ記事の取得・並び替え・タグ集計などの共通ロジック（本番ビルド時は `draft: true` を除外）
 - `src/content/projects/`: プロジェクト（1 件 1 ファイルの YAML。項目は `src/content.config.ts` で定義）
+- `src/content/blog/`: ブログ記事（1 記事 1 ファイルの Markdown のみ。項目は `src/content.config.ts` で定義）
 - `src/icons/devicon/`: スキルのアイコン（[devicon](https://devicon.dev/) の SVG、MIT ライセンス）
 - `src/styles/tokens.css`: 瑞光デザインシステムのトークン（色、余白、角丸、書体）
-- `src/styles/global.css`: サイト全体のスタイルと、カードやチップなどの共通クラス
-- `public/`: そのまま配信するファイル（`_headers`、ファビコンなど）
-- `astro.config.mjs`: Astroの設定ファイル
+- `src/styles/global.css`: サイト全体のスタイルと、カードやチップ、記事本文などの共通クラス
+- `public/`: そのまま配信するファイル（`_headers`、ファビコン、OGP 画像、`robots.txt` など）
+- `astro.config.mjs`: Astroの設定ファイル（`@astrojs/sitemap`、Shiki テーマなど）
 - `wrangler.jsonc`: Cloudflare Workers の設定ファイル
 
 ## 開発

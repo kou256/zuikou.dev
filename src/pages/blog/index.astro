@@ -1,0 +1,61 @@
+---
+import BlogPostCard from '../../components/BlogPostCard.astro'
+import Base from '../../layouts/Base.astro'
+import { getBlogPosts } from '../../lib/blog'
+
+const posts = await getBlogPosts()
+---
+
+<Base title="Blog" description="kou256 のブログ記事一覧です。">
+  <section class="zdk-section">
+    <div class="zdk-section__header blog__header">
+      <h1 class="zdk-section__title">Blog</h1>
+      <p class="zdk-section__subtitle">技術や日々作っているものについて書いています。</p>
+      <p class="blog__links">
+        <a href="/tags/">タグ一覧</a>
+        <span aria-hidden="true">/</span>
+        <a href="/rss.xml">RSS</a>
+      </p>
+    </div>
+
+    {posts.length > 0 ? (
+      <ul class="blog__list">
+        {posts.map((post) => (
+          <li>
+            <BlogPostCard post={post} headingLevel="h2" />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="blog__empty">まだ記事はありません。</p>
+    )}
+  </section>
+</Base>
+
+<style>
+  .blog__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    color: var(--ink-subtle);
+    font: var(--font-meta);
+    letter-spacing: var(--tracking-meta);
+  }
+
+  .blog__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blog__empty {
+    margin: 0;
+    color: var(--ink-muted);
+    font: var(--font-body-sm);
+    letter-spacing: var(--tracking-body-sm);
+  }
+</style>
