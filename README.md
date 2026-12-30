@@ -15,11 +15,11 @@
 - `src/data/`: スキル（`skills.ts`）の一覧
 - `src/lib/blog.ts`: ブログ記事の取得・並び替え・タグ集計などの共通ロジック（本番ビルド時は `draft: true` を除外）
 - `src/content/projects/`: プロジェクト（1 件 1 ファイルの YAML。項目は `src/content.config.ts` で定義）
-- `src/content/blog/`: ブログ記事（1 記事 1 ファイルの Markdown のみ。項目は `src/content.config.ts` で定義）
+- `src/content/blog/`: ブログ記事（1 記事 1 ファイルの Markdown のみ。項目は `src/content.config.ts` で定義）。`kou256/documents` から同期 PR（`sync/documents`）で更新されるため、直接編集せず `kou256/documents` 側で管理する
 - `src/icons/devicon/`: スキルのアイコン（[devicon](https://devicon.dev/) の SVG、MIT ライセンス）
 - `src/styles/tokens.css`: 瑞光デザインシステムのトークン（色、余白、角丸、書体）
 - `src/styles/global.css`: サイト全体のスタイルと、カードやチップ、記事本文などの共通クラス
-- `public/`: そのまま配信するファイル（`_headers`、ファビコン、OGP 画像、`robots.txt` など）
+- `public/`: そのまま配信するファイル（`_headers`、ファビコン、OGP 画像、`robots.txt` など）。`public/images/posts/` 配下の記事画像は `kou256/documents` から同期 PR（`sync/documents`）で管理されるため、直接編集しない
 - `astro.config.mjs`: Astroの設定ファイル（`@astrojs/sitemap`、Shiki テーマなど）
 - `wrangler.jsonc`: Cloudflare Workers の設定ファイル
 
